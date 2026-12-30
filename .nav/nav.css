@@ -4,10 +4,26 @@
 @import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css" source(none);
 @source "./nav.jsx";
+@source "./glass.jsx";
 
 @theme {
   --color-blue: #0b18c4;
   --color-navy: #171c5e;
   --color-lime: #c9f81c;
   --color-dark: #1e1e1e;
+}
+
+/* Liquid glass surface, see glass.jsx. The dimming keeps white text readable over lime and photos. */
+.glass {
+  background: rgb(16 18 60 / .35);
+  backdrop-filter: blur(12px) brightness(.6) saturate(1.5);
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / .16),
+    inset 1px 1px 1px rgb(255 255 255 / .55),
+    inset -1px -1px 1px rgb(255 255 255 / .3),
+    inset 0 0 12px rgb(255 255 255 / .12),
+    0 8px 24px rgb(0 0 0 / .24);
+}
+@media (prefers-reduced-transparency: reduce) {
+  .glass { background: var(--color-navy); backdrop-filter: none !important; }
 }

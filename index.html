@@ -25,21 +25,22 @@
     --pad: 4rem;      /* page edge to content */
     --col: 4.5rem;    /* between text columns */
     --gap: 1.5rem;    /* between images */
-    --section: 7.5rem; /* top and bottom of every section */
+    --section: 7.5rem;
+    --deep: 13rem;    /* above and below the cover and footer titles */
     --block: 5rem;    /* between parts of a section */
     --media: 3rem;    /* between a heading and its images */
     --h2: 3.5rem;
     --inset: max(var(--pad), calc(50% - 40rem + var(--pad))); /* same left/right edge as .wrap */
   }
   @media (max-width: 64rem) {
-    :root { --pad: 3rem; --col: 3rem; --gap: 1rem; --section: 5.5rem; --block: 4rem; --media: 2.5rem; --h2: 2.5rem; }
+    :root { --pad: 3rem; --col: 3rem; --gap: 1rem; --section: 5.5rem; --deep: 5.5rem; --block: 4rem; --media: 2.5rem; --h2: 2.5rem; }
   }
   @media (max-width: 40rem) {
-    :root { --pad: 1rem; --col: 2rem; --section: 4rem; --block: 3rem; --media: 2rem; --h2: 2.25rem; }
+    :root { --pad: 1rem; --col: 2rem; --section: 4rem; --deep: 4rem; --block: 3rem; --media: 2rem; --h2: 2.25rem; }
   }
 
   *, *::before, *::after { box-sizing: border-box; }
-  html { scroll-behavior: smooth; scroll-padding-top: 3.5rem; }
+  html { scroll-behavior: smooth; scroll-padding-top: 0; }
   body {
     margin: 0; background: var(--dark); color: var(--white);
     font: 300 1rem/1.5 Outfit, "Segoe UI", system-ui, sans-serif;
@@ -56,8 +57,8 @@
   .skip:focus { left: 1rem; top: 1rem; z-index: 20; background: var(--lime); color: var(--dark); padding: .5rem 1rem; }
 
   /* ---------- nav ---------- */
-  .nav { position: sticky; top: 0; z-index: 10; background: var(--blue); }
-  .nav .wrap { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.5rem; }
+  .nav { position: sticky; top: 0; z-index: 10; height: 0; }
+  .nav .wrap { position: relative; top: 1rem; width: fit-content; display: flex; align-items: center; gap: 1rem; min-height: 3.5rem; padding-inline: .75rem; border-radius: 99px; background: var(--navy); }
   .star { width: 2rem; height: 2rem; display: block; }
   .nav ul { display: flex; align-items: center; gap: .5rem; font-weight: 500; }
   .nav a { text-decoration: none; }
@@ -67,7 +68,9 @@
   .nav li .cta:hover { background: var(--white); }
 
   /* ---------- cover ---------- */
-  .cover { background: var(--blue); padding-block: var(--section); }
+  /* Same height as the footer: its title row plus its contacts, with the same padding. */
+  .cover { background: var(--blue); padding-block: var(--deep); container-type: inline-size; }
+  .cover .wrap { --w: (min(100cqw, 80rem) - 2 * var(--pad)); min-height: calc(var(--title) + var(--block) + var(--facts)); display: grid; align-items: center; --title: var(--w) * .1273; --facts: 3rem; }
   .cover h1 { line-height: 0; }
   .word { display: block; width: 100%; height: auto; overflow: visible; }
   .word use, .word path { fill: none; stroke: var(--lime); stroke-width: 21; stroke-linecap: round; stroke-linejoin: round; }
@@ -77,10 +80,10 @@
   @keyframes hold { from, to { opacity: 0; } }
 
   /* ---------- profile sheet: name > bio > lists > contact ---------- */
-  .profile { padding-block: var(--section); }
-  .who { display: grid; grid-template-columns: 15rem 1fr; gap: var(--media) var(--col); align-items: start; }
+  .profile { padding-block: var(--section) var(--media); }
+  .who { display: grid; grid-template-columns: 15rem 1fr; gap: 2.5rem var(--col); align-items: start; }
   .who .slot { --r: 6 / 7; }
-  .intro { display: grid; grid-template-columns: 1fr auto; gap: var(--media) var(--col); align-items: center; }
+  .intro { display: grid; grid-template-columns: 1fr auto; gap: 2.5rem var(--col); align-items: center; }
   .profile h2 { font-size: var(--h2); line-height: 1; font-weight: 700; }
   .bio { margin-top: 1.5rem; max-width: 28rem; font-size: 1.125rem; line-height: 1.75rem; }
   .bio + .bio { margin-top: 1rem; font-size: 1rem; line-height: 1.5rem; color: var(--soft); }
@@ -90,7 +93,7 @@
   .apps { display: grid; grid-template-columns: repeat(6, minmax(0, 2.5rem)); gap: .75rem; margin-top: 1rem; }
   .apps img { display: block; width: 100%; height: auto; }
 
-  .history { display: grid; grid-template-columns: 1fr 12.5rem; gap: var(--media) var(--col); margin-top: var(--media); }
+  .history { display: grid; grid-template-columns: 1fr 12.5rem; gap: 2.5rem var(--col); margin-top: var(--media); }
   .items { --row: 1.5rem; display: grid; gap: var(--row) 1.5rem; margin-top: 1rem; line-height: 1.25rem; }
   .items.two { grid-template-columns: 1fr 1fr; }
   /* timeline: a dot beside each entry and a line down to the next one in its column */
@@ -101,7 +104,7 @@
   .items b { display: block; font-size: 1rem; line-height: 1.5rem; font-weight: 600; }
   .items span { color: var(--soft); font-size: .875rem; }
 
-  .contacts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem var(--gap); } /* same three columns as .columns and .reels */
+  .contacts { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 1.5rem 2rem; }
   .contacts dt { font-weight: 600; color: var(--lime); }
   .contacts dd { overflow-wrap: anywhere; }
   .contacts a, .note a { display: inline-block; padding-block: .75rem; margin-block: -.75rem; } /* 48px touch target, same look */
@@ -133,11 +136,26 @@
   .head { display: grid; grid-template-columns: 7fr 5fr; gap: 1rem var(--col); align-items: end; }
   .head > .note { margin-top: 0; justify-self: end; }
 
-  .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--media) var(--gap); margin-top: var(--block); }
-  .columns p { margin-top: 1rem; max-width: 21rem; color: var(--soft); }
+  .columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem var(--col); margin-top: var(--block); }
+  .columns p { margin-top: 1rem; color: var(--soft); }
 
-  .btn { display: inline-block; padding: .75rem 1.5rem; border-radius: 99px; background: var(--dark); color: var(--lime); font-weight: 600; text-decoration: none; }
-  .btn:hover { background: var(--blue); color: var(--white); }
+  /* Outlined button that fills with liquid from the cursor. The motion is in .nav/liquid.js. */
+  .btn {
+    --fill: var(--dark); --on-fill: var(--lime);
+    position: relative; isolation: isolate; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+    min-height: 3rem; padding-inline: 1.5rem; border: 1.5px solid var(--fill); border-radius: 99px; color: var(--fill);
+    font-weight: 500; letter-spacing: -.025em; white-space: nowrap; text-decoration: none; user-select: none;
+    -webkit-tap-highlight-color: transparent; transition: transform .15s ease-out, box-shadow .15s ease-out;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -14px rgb(0 0 0 / .38); }
+  .btn.is-pressed { transform: scale(.96); box-shadow: inset 0 2px 4px rgb(0 0 0 / .05); transition-duration: 75ms; }
+  .btn:focus-visible { outline: 2px solid var(--blue); border-radius: 99px; }
+  .btn svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+  .liquid-blob { fill: var(--fill); }
+  .liquid-ring { fill: none; stroke: var(--on-fill); }
+  .liquid-label { position: relative; z-index: 1; pointer-events: none; }
+  .liquid-inverted { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; color: var(--on-fill); pointer-events: none; }
+  .liquid-inverted::before { content: attr(data-text); }
 
   /* ---------- empty media slots: put an <img> or <video> inside and the label disappears ---------- */
   .slot {
@@ -168,12 +186,12 @@
   .open > .slot { aspect-ratio: auto; height: clamp(26rem, 70vh, 42rem); height: round(down, clamp(26rem, 70vh, 42rem), .5rem); padding: 3rem var(--inset); }
   .open h2 { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; }
   .open h2 img { display: block; width: 46.5%; height: auto; }
-  .band { background: var(--lime); color: var(--dark); padding-block: var(--media); }
+  .band { background: var(--lime); color: var(--dark); padding-block: 3rem; }
   .band :focus-visible { outline-color: var(--blue); }
   .growth { display: grid; grid-template-columns: auto auto; justify-content: center; gap: 1rem var(--col); align-items: center; }
-  .band + .wrap { padding-top: var(--section); }
+  .band + .wrap { padding-top: 6rem; }
   .growth .num { display: flex; align-items: center; gap: 1rem; font-size: 6.5rem; font-weight: 700; line-height: 1; letter-spacing: -.045em; }
-  .growth svg { width: .6em; height: .6em; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linejoin: round; }
+  .growth .num svg { width: .6em; height: .6em; fill: none; stroke: currentColor; stroke-width: 1.55; stroke-linejoin: round; }
   .growth .btn { margin-top: 1.5rem; }
   .print { grid-template-columns: repeat(4, 1fr); margin-top: var(--gap); }
   .print .slot:first-child { grid-column: span 2; }
@@ -210,7 +228,7 @@
   .reels .full { grid-column: 1 / -1; }
 
   /* ---------- let's connect ---------- */
-  footer { background: var(--blue); padding-block: var(--section); }
+  footer { background: var(--blue); padding-block: var(--deep); }
   footer h2 { display: flex; flex-wrap: wrap; gap: 1.5rem 5%; line-height: 0; }
   footer .word { width: 35.7%; }
   footer .word + .word { width: 59.2%; }
@@ -220,9 +238,10 @@
     .intro, .history { grid-template-columns: 1fr; }
   }
   @media (max-width: 64rem) {
+    .band + .wrap { padding-top: var(--section); }
     .tape { height: 3rem; }
     .tape div { font-size: 1.5rem; }
-    .columns h3 { font-size: 1.5rem; }
+    .spread h3 { font-size: 1.5rem; }
     .growth .num { font-size: 4rem; gap: .75rem; }
     .photos { grid-auto-rows: 10rem; }
   }
@@ -236,15 +255,18 @@
     .picks .two { grid-column: span 4; }
     .open h2 img { width: 66%; }
     .open > .slot { height: 60vh; height: round(down, 60vh, .5rem); }
+    .contacts { grid-template-columns: 1fr 1fr; }
+    .cover .wrap { --facts: 7.5rem; }
   }
   @media (max-width: 40rem) {
     .nav .opt { display: none; }
+    html { scroll-padding-top: 1rem; }
     .who, .contacts, .history .items, .columns { grid-template-columns: 1fr; }
-    .columns p { max-width: none; }
     .items.two li:nth-last-child(2)::after { display: block; }
     .who .slot { max-width: 18rem; width: 100%; }
     .contacts { gap: 1rem; }
     footer .word { width: 60.2%; }
+    .cover .wrap { --title: var(--w) * .4293 + 1.5rem; --facts: 11rem; }
     footer .word + .word { width: 100%; }
     .grid { --n: 2 !important; }
     .print { grid-template-columns: 1fr 1fr; }
@@ -389,7 +411,7 @@
           <p class="num" role="img" aria-label="From 0 to about 1,700">0<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h17M13 5l7 7-7 7"/></svg>1,700</p>
           <div>
             <p>Instagram followers in nine months, approximately. Made with 500+ photos and videos.</p>
-            <a class="btn" href="https://www.instagram.com/ulansa.coffee/" target="_blank" rel="noopener">See @ulansa.coffee</a>
+            <a class="btn" data-liquid href="https://www.instagram.com/ulansa.coffee/" target="_blank" rel="noopener">See @ulansa.coffee</a>
           </div>
         </div>
 
@@ -399,7 +421,7 @@
             <figure class="slot" style="--r:9/16"><video src="media/reel-1.mp4" poster="media/reel-1.jpg" aria-label="Ulansa reel 1" controls preload="none" playsinline></video></figure>
             <figure class="slot" style="--r:9/16"><video src="media/reel-2.mp4" poster="media/reel-2.jpg" aria-label="Ulansa reel 2" controls preload="none" playsinline></video></figure>
             <figure class="slot" style="--r:9/16"><video src="media/reel-3.mp4" poster="media/reel-3.jpg" aria-label="Ulansa reel 3, Christmas at the café" controls preload="none" playsinline></video></figure>
-            <figure class="slot" style="--r:9/16"><span>Reel 4</span></figure>
+            <figure class="slot" style="--r:9/16"><video src="media/reel-4.mp4" poster="media/reel-4.jpg" aria-label="Ulansa reel 4, reservations are open" controls preload="none" playsinline></video></figure>
           </div>
           <div class="grid print">
             <figure class="slot"><span>Zine, two facing pages</span></figure>

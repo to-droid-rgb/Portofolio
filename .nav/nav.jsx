@@ -5,6 +5,8 @@ import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { reveal } from './reveal.js';
 import { goo } from './goo.js';
+import { Glass } from './glass.jsx';
+import { liquid } from './liquid.js';
 
 const cn = (...inputs) => twMerge(clsx(inputs));
 
@@ -64,8 +66,9 @@ function Nav() {
   return (
     <MotionConfig reducedMotion="user" transition={spring}>
       {/* layoutRoot: the bar is sticky, so the pill must be measured against it and not the page */}
-      <motion.nav layoutRoot aria-label="Main" className="relative bg-blue font-medium">
-        <div className="relative z-10 mx-auto flex min-h-14 max-w-7xl items-center justify-between bg-blue px-(--pad)">
+      <motion.nav layoutRoot aria-label="Main" className="relative top-2 mx-auto w-fit font-medium sm:top-4">
+        <div className="relative flex min-h-14 items-center gap-4 px-3">
+          <Glass className="rounded-full" />
           <motion.a href="#top" aria-label="Back to top" className="relative block after:absolute after:-inset-2" whileHover={{ rotate: 90 }} whileTap={{ scale: 0.9 }}>
             <svg className="block size-8" viewBox="0 0 48 48" aria-hidden="true">
               <circle cx="24" cy="24" r="24" fill="#c9f81c" />
@@ -73,7 +76,7 @@ function Nav() {
             </svg>
           </motion.a>
 
-          <div className="flex items-center gap-2 sm:gap-4">
+          <div className="relative flex items-center gap-2 sm:gap-4">
             <ul className="hidden items-center gap-2 sm:flex" onMouseLeave={() => setHovered(null)}>
               {LINKS.map(({ id, label }) => (
                 <li key={id} onMouseEnter={() => setHovered(id)}>
@@ -102,7 +105,7 @@ function Nav() {
               aria-expanded={open}
               aria-controls="nav-menu"
               onClick={() => setOpen(o => !o)}
-              className="relative -mr-3 block size-12 cursor-pointer appearance-none border-0 bg-transparent p-0 text-white sm:hidden"
+              className="relative block size-12 cursor-pointer appearance-none border-0 bg-transparent p-0 text-white sm:hidden"
             >
               <motion.span className="absolute left-3 top-[19px] block h-0.5 w-6 bg-current" animate={open ? { y: 4, rotate: 45 } : { y: 0, rotate: 0 }} />
               <motion.span className="absolute left-3 top-[27px] block h-0.5 w-6 bg-current" animate={open ? { y: -4, rotate: -45 } : { y: 0, rotate: 0 }} />
@@ -114,11 +117,12 @@ function Nav() {
           {open && (
             <motion.ul
               id="nav-menu"
-              className="absolute inset-x-0 top-full bg-navy px-(--pad) py-2 sm:hidden"
+              className="absolute inset-x-0 top-full mt-2 px-6 py-2 sm:hidden"
               initial={{ y: -16, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: -16, opacity: 0 }}
             >
+              <Glass className="rounded-3xl" />
               {LINKS.map(({ id, label }) => (
                 <li key={id}>
                   <NavLink
@@ -141,8 +145,9 @@ function Nav() {
 
 // The plain HTML nav stays in index.html as a fallback and is replaced here.
 const header = document.getElementById('nav');
-header.className = 'sticky top-0 z-10';
+header.className = 'sticky top-0 z-10 h-0'; // no height: the glass floats over the page
 createRoot(header).render(<Nav />);
 
 reveal();
 goo();
+liquid();
