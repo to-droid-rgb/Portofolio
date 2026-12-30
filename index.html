@@ -66,8 +66,9 @@
   .roles { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: clamp(3rem, 7vw, 5.75rem); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); font-weight: 500; }
   .roles strong { color: var(--lime); font-weight: 600; }
 
-  #letters path { stroke-dasharray: 1; animation: draw .55s cubic-bezier(.6, 0, .3, 1) both; animation-delay: var(--d, 0s); }
-  @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } to { stroke-dashoffset: 0; } }
+  /* Keeps the title from flashing before nav.js starts the gooey reveal; it shows by itself if the script never runs. */
+  .cover .word { animation: hold 2s; }
+  @keyframes hold { from, to { opacity: 0; } }
 
   /* ---------- profile sheet: name > bio > lists > contact ---------- */
   .profile { padding-block: var(--section); }
@@ -191,9 +192,11 @@
   .reels .full { grid-column: 1 / -1; }
   .reels figcaption { margin-top: .75rem; color: var(--quiet, var(--soft)); }
 
-  /* ---------- thank you ---------- */
+  /* ---------- let's connect ---------- */
   footer { background: var(--blue); padding: clamp(4rem, 8vw, 7rem) 0 2.5rem; }
-  footer h2 { line-height: 0; }
+  footer h2 { display: flex; flex-wrap: wrap; gap: 1.5rem 5%; line-height: 0; }
+  footer .word { width: 35.7%; }
+  footer .word + .word { width: 59.2%; }
   footer .contacts { margin-top: clamp(3rem, 6vw, 5rem); border-top: 1px solid #4550dc; padding-top: 1.75rem; }
 
   @media (max-width: 64rem) {
@@ -220,6 +223,8 @@
     .who, .contacts, .history .items { grid-template-columns: 1fr; }
     .who .slot { max-width: 17rem; width: 100%; }
     .contacts { gap: 1rem; }
+    footer .word { width: 60.2%; }
+    footer .word + .word { width: 100%; }
     .grid { --n: 2 !important; }
     .print { grid-template-columns: 1fr 1fr; }
     .print .slot { height: 58vw; }
@@ -237,7 +242,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    #letters path { animation: none; }
+    .cover .word { animation: none; }
   }
 </style>
 <link rel="stylesheet" href="nav.css">
@@ -248,19 +253,18 @@
 <!-- Hand-drawn alphabet, reused by the cover and the footer -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs id="letters">
-    <g id="l-p"><path pathLength="1" d="M20 14L36 152"/><path pathLength="1" d="M20 16C62 0 102 14 94 50C87 80 58 92 31 97"/></g>
-    <g id="l-o"><path pathLength="1" d="M58 13C22 12 9 58 14 96C20 140 50 154 74 141C104 124 104 62 90 33C82 17 70 11 56 14"/></g>
-    <g id="l-r"><path pathLength="1" d="M18 14L33 152"/><path pathLength="1" d="M18 16C62 0 98 12 90 44C84 68 58 78 28 83"/><path pathLength="1" d="M48 80C78 74 92 82 91 102L98 152"/></g>
-    <g id="l-t"><path pathLength="1" d="M10 36L12 17C50 11 80 18 108 12L113 33"/><path pathLength="1" d="M58 16C62 60 66 104 75 152"/></g>
-    <g id="l-f"><path pathLength="1" d="M20 14L35 152"/><path pathLength="1" d="M20 16C50 12 76 16 100 10L97 30"/><path pathLength="1" d="M28 80C50 76 66 78 84 74"/></g>
-    <g id="l-l"><path pathLength="1" d="M18 12L34 149C60 148 78 140 102 140L97 114"/></g>
-    <g id="l-i"><path pathLength="1" d="M14 18C40 12 60 17 84 12"/><path pathLength="1" d="M48 16L58 146"/><path pathLength="1" d="M22 150C50 143 70 149 96 143"/></g>
-    <g id="l-h"><path pathLength="1" d="M18 12L31 152"/><path pathLength="1" d="M88 10L99 152"/><path pathLength="1" d="M24 84C50 78 70 81 94 76"/></g>
-    <g id="l-a"><path pathLength="1" d="M12 152C28 104 42 56 54 12C70 56 86 104 100 152"/><path pathLength="1" d="M30 106C50 99 66 102 84 99"/></g>
-    <g id="l-n"><path pathLength="1" d="M22 152L18 14L92 148L96 10"/></g>
-    <g id="l-k"><path pathLength="1" d="M20 12L33 152"/><path pathLength="1" d="M94 13L32 88"/><path pathLength="1" d="M50 72C78 80 92 104 102 152"/></g>
-    <g id="l-y"><path pathLength="1" d="M12 12C26 44 46 72 76 88"/><path pathLength="1" d="M100 10C84 60 72 108 62 154"/></g>
-    <g id="l-u"><path pathLength="1" d="M14 12C18 60 12 146 56 149C100 150 98 62 92 10"/></g>
+    <g id="l-p"><path d="M20 14L36 152"/><path d="M20 16C62 0 102 14 94 50C87 80 58 92 31 97"/></g>
+    <g id="l-o"><path d="M58 13C22 12 9 58 14 96C20 140 50 154 74 141C104 124 104 62 90 33C82 17 70 11 56 14"/></g>
+    <g id="l-r"><path d="M18 14L33 152"/><path d="M18 16C62 0 98 12 90 44C84 68 58 78 28 83"/><path d="M48 80C78 74 92 82 91 102L98 152"/></g>
+    <g id="l-t"><path d="M10 36L12 17C50 11 80 18 108 12L113 33"/><path d="M58 16C62 60 66 104 75 152"/></g>
+    <g id="l-f"><path d="M20 14L35 152"/><path d="M20 16C50 12 76 16 100 10L97 30"/><path d="M28 80C50 76 66 78 84 74"/></g>
+    <g id="l-l"><path d="M18 12L34 149C60 148 78 140 102 140L97 114"/></g>
+    <g id="l-i"><path d="M14 18C40 12 60 17 84 12"/><path d="M48 16L58 146"/><path d="M22 150C50 143 70 149 96 143"/></g>
+    <g id="l-e"><path d="M20 14L35 151"/><path d="M20 16C50 12 72 16 96 10"/><path d="M28 80C50 76 64 78 82 74"/><path d="M35 151C60 146 80 149 104 142"/></g>
+    <g id="l-c"><path d="M94 40C84 12 54 4 33 26C8 56 8 112 34 138C56 158 86 150 100 122"/></g>
+    <g id="l-s"><path d="M88 34C78 9 36 6 25 36C15 72 86 74 90 110C92 150 34 162 14 126"/></g>
+    <g id="l-q"><path d="M14 12L10 40"/></g>
+    <g id="l-n"><path d="M22 152L18 14L92 148L96 10"/></g>
   </defs>
   <symbol id="spark" viewBox="0 0 32 32"><path d="M18 0C18 9 21 14 32 18C21 18 17 22 14 32C14 22 10 18 0 14C10 14 15 10 18 0Z"/></symbol>
 </svg>
@@ -282,17 +286,17 @@
 
 <div class="cover" id="top">
   <div class="wrap">
-    <h1>
+    <h1 data-goo>
       <svg class="word" viewBox="8 0 942 164" role="img" aria-label="Portfolio">
         <use href="#l-p" x="0"/>
-        <use href="#l-o" x="98" style="--d:.1s"/>
-        <use href="#l-r" x="206" style="--d:.2s"/>
-        <use href="#l-t" x="306" style="--d:.3s"/>
-        <use href="#l-f" x="418" style="--d:.4s"/>
-        <use href="#l-o" x="516" style="--d:.5s"/>
-        <use href="#l-l" x="624" style="--d:.6s"/>
-        <use href="#l-i" x="732" style="--d:.7s"/>
-        <use href="#l-o" x="836" style="--d:.8s"/>
+        <use href="#l-o" x="98"/>
+        <use href="#l-r" x="206"/>
+        <use href="#l-t" x="306"/>
+        <use href="#l-f" x="418"/>
+        <use href="#l-o" x="516"/>
+        <use href="#l-l" x="624"/>
+        <use href="#l-i" x="732"/>
+        <use href="#l-o" x="836"/>
       </svg>
       <span class="label">My journey so far, 2027</span>
     </h1>
@@ -497,10 +501,12 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2>
-      <svg class="word" viewBox="-1 0 911 164" role="img" aria-label="Thank you">
-        <use href="#l-t" x="0"/><use href="#l-h" x="112"/><use href="#l-a" x="222"/><use href="#l-n" x="330"/><use href="#l-k" x="440"/>
-        <use href="#l-y" x="592"/><use href="#l-o" x="692"/><use href="#l-u" x="800"/>
+    <h2 data-goo>
+      <svg class="word" viewBox="-1 0 460 164" role="img" aria-label="Let's connect">
+        <use href="#l-l" x="-9"/><use href="#l-e" x="103"/><use href="#l-t" x="213"/><use href="#l-q" x="340"/><use href="#l-s" x="355"/>
+      </svg>
+      <svg class="word" viewBox="0 0 764 164" aria-hidden="true">
+        <use href="#l-c" x="0"/><use href="#l-o" x="104"/><use href="#l-n" x="206"/><use href="#l-n" x="314"/><use href="#l-e" x="424"/><use href="#l-c" x="532"/><use href="#l-t" x="640"/>
       </svg>
     </h2>
     <dl class="contacts">

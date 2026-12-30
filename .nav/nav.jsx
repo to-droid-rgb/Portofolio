@@ -4,6 +4,7 @@ import { AnimatePresence, MotionConfig, motion, useMotionValueEvent, useScroll }
 import { clsx } from 'clsx';
 import { twMerge } from 'tailwind-merge';
 import { reveal } from './reveal.js';
+import { goo } from './goo.js';
 
 const cn = (...inputs) => twMerge(clsx(inputs));
 
@@ -142,3 +143,4 @@ header.className = 'sticky top-0 z-10';
 createRoot(header).render(<Nav />);
 
 reveal();
+goo();

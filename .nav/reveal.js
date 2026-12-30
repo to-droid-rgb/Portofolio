@@ -30,7 +30,7 @@ export function reveal() {
     }, { margin: '0px 0px -12% 0px' });
   };
 
-  document.querySelectorAll('main h2, main h3, main .num, footer h2').forEach(el => add(el, [el], 20));
+  document.querySelectorAll('main h2, main h3, main .num').forEach(el => add(el, [el], 20));
   document.querySelectorAll(ROWS).forEach(row => add(row, [...row.querySelectorAll('.slot')], 28));
   document.querySelectorAll('.slot').forEach(el => {
     if (!el.closest(ROWS)) add(el, [el], el.matches(FULL_WIDTH) ? 0 : 28);
