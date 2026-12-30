@@ -56,14 +56,10 @@
 
   /* ---------- cover ---------- */
   .cover { background: var(--blue); padding: clamp(3rem, 11vh, 8rem) 0 clamp(3rem, 8vh, 5.5rem); }
-  .cover h1 { position: relative; line-height: 1; font-weight: 400; }
+  .cover h1 { line-height: 0; }
   .word { display: block; width: 100%; height: auto; overflow: visible; }
   .word use, .word path { fill: none; stroke: var(--lime); stroke-width: 21; stroke-linecap: round; stroke-linejoin: round; }
-  .label {
-    position: absolute; right: 0; top: calc(100% + .4em); background: #f1ede4; color: var(--dark);
-    padding: .22em .6em .26em; font-size: clamp(.95rem, 2vw, 1.75rem); font-weight: 300;
-  }
-  .roles { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: clamp(3rem, 7vw, 5.75rem); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); font-weight: 500; }
+  .roles { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 2rem; margin-top: clamp(1.75rem, 3.5vw, 3rem); font-size: clamp(1.0625rem, 1.5vw, 1.25rem); font-weight: 500; }
   .roles strong { color: var(--lime); font-weight: 600; }
 
   /* Keeps the title from flashing before nav.js starts the gooey reveal; it shows by itself if the script never runs. */
@@ -79,15 +75,8 @@
   .bio b { color: var(--lime); font-weight: 600; }
   .profile h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 600; letter-spacing: 0; color: var(--lime); }
 
-  .keys { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.4rem .7rem; padding-bottom: 10px; }
-  .keys li {
-    display: grid; place-items: center; text-align: center; aspect-ratio: 1; padding: .4rem; border-radius: 16px;
-    background: var(--c, #3a3a3a); color: var(--t, var(--white)); box-shadow: 0 10px 0 var(--e, #111);
-    font-weight: 600; line-height: 1.15; font-size: .875rem;
-  }
-  .k-lime { --c: var(--lime); --t: var(--dark); --e: #86a80a; }
-  .k-blue { --c: #2a38ee; --e: #070f7c; }
-  .k-white { --c: #f1ede4; --t: var(--dark); --e: #a7a398; }
+  .apps { display: grid; grid-template-columns: repeat(6, minmax(0, 2.5rem)); gap: .75rem; margin-top: 1rem; }
+  .apps img { display: block; width: 100%; height: auto; }
 
   .history { display: grid; grid-template-columns: 8fr 4fr; gap: 2.5rem clamp(2rem, 5vw, 5rem); margin-top: clamp(3.5rem, 7vw, 6rem); }
   .items { display: grid; gap: 1.5rem clamp(2rem, 5vw, 5rem); margin-top: 1.25rem; line-height: 1.4; }
@@ -184,10 +173,10 @@
 
   /* 05 video */
   #video { padding-bottom: calc(var(--section) * .8); }
-  .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); align-items: start; margin-top: 2.5rem; }
+  .reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem var(--gap); align-items: start; margin-top: 2.5rem; }
   .reels .slot { --r: 16 / 9; }
-  .reels .tall { grid-row: span 2; }
-  .reels .tall .slot { --r: 9 / 16; }
+  .reels .tall { grid-row: span 2; align-self: stretch; display: flex; flex-direction: column; } /* ends level with the two rows beside it */
+  .reels .tall .slot { flex: 1; aspect-ratio: auto; }
   .reels .wide { grid-column: span 2; }
   .reels .full { grid-column: 1 / -1; }
   .reels figcaption { margin-top: .75rem; color: var(--quiet, var(--soft)); }
@@ -201,7 +190,7 @@
 
   @media (max-width: 64rem) {
     .who { grid-template-columns: 2fr 3fr; }
-    .keys { grid-column: 1 / -1; width: min(24rem, 100%); }
+    .software { grid-column: 1 / -1; }
     .history { grid-template-columns: 1fr; }
     .history .items { grid-template-columns: 1fr 1fr; }
   }
@@ -235,7 +224,7 @@
     .set { grid-template-columns: 1fr 1fr; }
     .three .slot:first-child { grid-column: 1 / -1; }
     .reels .wide { grid-column: auto; }
-    .reels .tall { max-width: 17rem; }
+    .reels .tall .slot { flex: none; aspect-ratio: 9 / 16; width: 100%; max-height: 36rem; }
     .photos { grid-auto-rows: 44vw; }
     .p1, .p2, .p5, .p6 { grid-column: span 12; }
     .p3, .p4 { grid-column: span 6; }
@@ -298,8 +287,7 @@
         <use href="#l-i" x="732"/>
         <use href="#l-o" x="836"/>
       </svg>
-      <span class="label">My journey so far, 2027</span>
-    </h1>
+   </h1>
     <div class="roles">
       <p>Graphic design, photography and video</p>
       <p><strong>Open to internships from February 2027</strong></p>
@@ -311,20 +299,23 @@
   <section class="profile" id="profile" aria-labelledby="about">
     <div class="wrap">
       <div class="who">
-        <figure class="slot"><span>Photo of Afa, face visible</span></figure>
+        <figure class="slot"><img src="media/photo-afa.jpg" alt="Portrait of Moh. Hilmi Aufa Irsyada"></figure>
         <div>
           <h2 id="about">About me</h2>
           <p class="bio">I'm Afa, an entrepreneurship student in Malang. I plan, shoot, edit and design content for cafés and small brands.</p>
           <p class="bio">I judge every post by one question: <b>does it bring customers in?</b></p>
         </div>
-        <ul class="keys" aria-label="Software">
-          <li class="k-lime">Figma</li>
-          <li>Canva</li>
-          <li class="k-white">Light&shy;room</li>
-          <li class="k-blue">CapCut</li>
-          <li class="k-lime">Alight Motion</li>
-          <li>OBS</li>
-        </ul>
+        <div class="software">
+          <h3>Software skills</h3>
+          <ul class="apps">
+            <li><img src="media/app-figma.svg" alt="Figma" title="Figma" width="40" height="40"></li>
+            <li><img src="media/app-canva.svg" alt="Canva" title="Canva" width="40" height="40"></li>
+            <li><img src="media/app-lightroom.svg" alt="Lightroom" title="Lightroom" width="40" height="40"></li>
+            <li><img src="media/app-capcut.svg" alt="CapCut" title="CapCut" width="40" height="40"></li>
+            <li><img src="media/app-alight.svg" alt="Alight Motion" title="Alight Motion" width="40" height="40"></li>
+            <li><img src="media/app-obs.svg" alt="OBS" title="OBS" width="40" height="40"></li>
+          </ul>
+        </div>
       </div>
 
       <div class="history">
@@ -359,7 +350,7 @@
     <!-- 01 -->
     <article class="spread first" aria-labelledby="t1">
       <div class="open">
-        <figure class="slot"><img src="media/ulansa-menu.jpg" alt="Breaded chicken with cream sauce, mashed potato and salad on a white plate at Ulansa" width="2400" height="2016" loading="lazy" style="object-position:50% 50%"></figure>
+        <figure class="slot"><img src="media/ulansa-bar.jpg" alt="Two baristas behind the wooden bar at Ulansa, with an espresso machine and a pastry display" width="1170" height="878" loading="lazy" style="object-position:50% 40%"></figure>
         <div class="open-card">
           <h2 id="t1">Ulansa Coffee &amp; Dining</h2>
           <p>I ran the café's social media for nine months, from concept and shoot to the final edit.</p>
