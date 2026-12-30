@@ -7,6 +7,8 @@ import { reveal } from './reveal.js';
 import { goo } from './goo.js';
 import { Glass } from './glass.jsx';
 import { liquid } from './liquid.js';
+import { book } from './book.js';
+import { Preview } from './preview.jsx';
 
 const cn = (...inputs) => twMerge(clsx(inputs));
 
@@ -151,3 +153,5 @@ createRoot(header).render(<Nav />);
 reveal();
 goo();
 liquid();
+book();
+createRoot(document.body.appendChild(document.createElement('div'))).render(<Preview />);

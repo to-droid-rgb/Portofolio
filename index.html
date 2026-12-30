@@ -184,7 +184,7 @@
   /* 01 Ulansa */
   .open { position: relative; }
   .open > .slot { aspect-ratio: auto; height: clamp(26rem, 70vh, 42rem); height: round(down, clamp(26rem, 70vh, 42rem), .5rem); padding: 3rem var(--inset); }
-  .open h2 { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; }
+  .open h2 { position: absolute; inset: 0; z-index: 1; display: grid; place-items: center; pointer-events: none; }
   .open h2 img { display: block; width: 46.5%; height: auto; }
   .band { background: var(--lime); color: var(--dark); padding-block: 3rem; }
   .band :focus-visible { outline-color: var(--blue); }
@@ -197,6 +197,18 @@
   .print .slot:first-child { grid-column: span 2; }
   .print .slot { --r: 5 / 7; } /* close to the menu and the flyer, so almost nothing is cropped */
   .print .slot:first-child { aspect-ratio: auto; } /* as tall as the two beside it */
+
+  /* The zine as a book you can page through. Drawn by .nav/book.js; without it the cover and the link remain. */
+  .book { padding: 0; }
+  .book > img { object-fit: contain; padding: 1rem 1rem 3rem; }
+  .book canvas { position: absolute; inset: 0; width: 100%; height: 100%; cursor: pointer; touch-action: pan-y; }
+  .book-bar { position: absolute; inset: auto 0 0; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; padding-inline: 1rem; font-size: .875rem; pointer-events: none; }
+  .book-bar > :nth-child(2) { display: flex; }
+  .book button { display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; pointer-events: auto; }
+  .book button[aria-disabled=true] { opacity: .3; cursor: default; }
+  .book button svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+  .book a { min-width: 3rem; text-align: right; position: absolute; right: 1rem; bottom: 0; padding-block: .875rem; line-height: 1.25rem; pointer-events: auto; }
+  .book-bar a { position: static; justify-self: end; }
 
   /* 02 graphic design */
   .picks { grid-template-columns: repeat(4, 1fr); row-gap: var(--media); margin-top: var(--media); }
@@ -253,6 +265,7 @@
     .picks li { grid-column: span 2; }
     .picks .three { grid-column: 1 / -1; }
     .picks .two { grid-column: span 4; }
+    .story .slot { --r: 9 / 16; } /* they have their own row here */
     .open h2 img { width: 66%; }
     .open > .slot { height: 60vh; height: round(down, 60vh, .5rem); }
     .contacts { grid-template-columns: 1fr 1fr; }
@@ -271,7 +284,7 @@
     .grid { --n: 2 !important; }
     .print { grid-template-columns: 1fr 1fr; }
     .three > p, .two > p { max-width: none; }
-    .print .slot:first-child { grid-column: 1 / -1; aspect-ratio: 3 / 2; }
+    .print .slot:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
     .picks, .reels { grid-template-columns: 1fr; }
     .picks li, .picks .three, .picks .two { grid-column: 1 / -1; }
     .set { grid-template-columns: 1fr 1fr; }
@@ -424,7 +437,7 @@
             <figure class="slot" style="--r:9/16"><video src="media/reel-4.mp4" poster="media/reel-4.jpg" aria-label="Ulansa reel 4, reservations are open" controls preload="none" playsinline></video></figure>
           </div>
           <div class="grid print">
-            <figure class="slot"><span>Zine, two facing pages</span></figure>
+            <figure class="slot book" data-book="media/zine/"><img src="media/zine/01.webp" alt="Cover of the Ulansa anniversary zine" width="640" height="905" loading="lazy"><a href="https://to-droid-rgb.github.io/flipbook-ulansa/" target="_blank" rel="noopener">Full size</a></figure>
             <figure class="slot"><img src="media/ulansa-menu.jpg" alt="Menu cover, front and back: white Ulansa and Koeslan logos on maroon inside a red geometric frame" width="1200" height="1699" loading="lazy"></figure>
             <figure class="slot"><img src="media/ulansa-flyer.jpg" alt="Ulansa Anniversary Cycling flyer: red title over a black and white photo of cyclists, with date, distance and route" width="1200" height="1596" loading="lazy"></figure>
           </div>
@@ -466,8 +479,11 @@
             <h3>Personal posters</h3>
             <p>Most Used Apps and Daily, two posters about my own routine.</p>
           </li>
-          <li>
-            <figure class="slot"><span>Best feed post</span></figure>
+          <li class="two story">
+            <div class="set">
+              <figure class="slot"><img src="media/ebbrau-gameday.jpg" alt="Game Day story: a basketball player reaching for the ball in front of a red paper star" style="object-position:50% 40%" width="1000" height="1779" loading="lazy"></figure>
+              <figure class="slot"><img src="media/ebbrau-matchday.jpg" alt="Boys Matchday story template: large slanted Full Time lettering on dark red" width="1000" height="1779" loading="lazy"></figure>
+            </div>
             <h3>EBBRAU FEB UB</h3>
             <p>15+ feed, event and announcement designs for a faculty basketball organization.</p>
           </li>

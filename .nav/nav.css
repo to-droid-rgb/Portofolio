@@ -27,3 +27,12 @@
 @media (prefers-reduced-transparency: reduce) {
   .glass { background: var(--color-navy); backdrop-filter: none !important; }
 }
+
+/* Card that follows the cursor over a cropped photo, see preview.jsx. */
+.preview {
+  position: fixed; top: 0; left: 0; z-index: 30; pointer-events: none;
+  width: min-content; min-width: 16.5rem; padding: .75rem; border: 1px solid rgb(255 255 255 / .2); border-radius: .75rem;
+  background: var(--color-dark); color: #fff; box-shadow: 0 24px 48px rgb(0 0 0 / .4);
+}
+.preview img { display: block; margin-inline: auto; border-radius: .375rem; }
+.preview p { margin-top: .75rem; font-size: .875rem; line-height: 1.25rem; }
