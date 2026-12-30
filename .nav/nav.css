@@ -1,0 +1,13 @@
+/* Utilities only, no reset, so the rest of the site is untouched.
+   They are not put in a layer because index.html's own rules would then win.
+   Do not use the "grid" utility in nav.jsx: index.html has its own .grid class. */
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" source(none);
+@source "./nav.jsx";
+
+@theme {
+  --color-blue: #0b18c4;
+  --color-navy: #171c5e;
+  --color-lime: #c9f81c;
+  --color-dark: #1e1e1e;
+}

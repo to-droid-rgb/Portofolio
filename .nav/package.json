@@ -1,0 +1,22 @@
+{
+  "name": "porto-nav",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:js": "esbuild nav.jsx --bundle --minify --format=iife --target=es2020 --jsx=automatic --define:process.env.NODE_ENV='\"production\"' --outfile=../nav.js",
+    "build:css": "tailwindcss -i nav.css -o ../nav.css --minify",
+    "build": "npm run build:js && npm run build:css"
+  },
+  "dependencies": {
+    "clsx": "^2.1.1",
+    "framer-motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "tailwind-merge": "^3.7.3"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "esbuild": "^0.28.2",
+    "tailwindcss": "^4.3.5"
+  }
+}
