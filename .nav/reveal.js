@@ -2,7 +2,7 @@ import { animate, inView, stagger } from 'framer-motion/dom';
 
 // Headings and media fade in once as they scroll into view.
 // Everything is visible in the HTML; only this script hides it, so nothing is lost without JS.
-const ROWS = '.reels, .grid, .jacket'; // media here appear one after another
+const ROWS = '.reels, .grid'; // media here appear one after another
 const FULL_WIDTH = '.open > .slot'; // this only fades, a shift would show a gap
 
 export function reveal() {
