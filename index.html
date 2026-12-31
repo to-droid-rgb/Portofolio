@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Moh. Hilmi Aufa Irsyada | Portfolio 2027</title>
+<title>Moh. Hilmi Aufa Irsyada | Portofolio 2027</title>
 <meta name="description" content="Graphic design, photography and video for cafés, student organizations and small brands. Based in Malang.">
 <meta name="theme-color" content="#0b18c4">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='16' fill='%23c9f81c'/><path d='M16 5l3 8 8 3-8 3-3 8-3-8-8-3 8-3z' fill='%230b18c4'/></svg>">
@@ -44,7 +44,7 @@
   body {
     margin: 0; background: var(--dark); color: var(--white);
     font: 300 1rem/1.5 Outfit, "Segoe UI", system-ui, sans-serif;
-    -webkit-font-smoothing: antialiased;
+    -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; text-size-adjust: 100%;
   }
   h1, h2, h3, p, ul, dl, dd, figure { margin: 0; }
   ul { padding: 0; list-style: none; }
@@ -71,7 +71,9 @@
   /* Same height as the footer: its title row plus its contacts, with the same padding. */
   .cover { background: var(--blue); padding-block: var(--deep); container-type: inline-size; }
   .cover .wrap { --w: (min(100cqw, 80rem) - 2 * var(--pad)); min-height: calc(var(--title) + var(--block) + var(--facts)); display: grid; align-items: center; --title: var(--w) * .1273; --facts: 3rem; }
-  .cover h1 { line-height: 0; }
+  .cover h1 { display: flex; line-height: 0; } /* one word in two parts, so phones can stack them */
+  .cover .word { width: 50.096%; }
+  .cover .word + .word { width: 49.904%; }
   .word { display: block; width: 100%; height: auto; overflow: visible; }
   .word use, .word path { fill: none; stroke: var(--lime); stroke-width: 21; stroke-linecap: round; stroke-linejoin: round; }
 
@@ -165,6 +167,11 @@
   }
   .slot img, .slot video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
   .slot:has(img, video) > span { display: none; }
+
+  /* Play button that .nav/play.js puts on videos on phones. In the corner, so it covers no title or face. */
+  .play { position: absolute; inset: 0; z-index: 1; display: flex; align-items: flex-end; width: 100%; padding: 1rem; border: 0; background: none; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+  .play svg { width: 3rem; height: 3rem; padding: .5rem; border-radius: 50%; background: var(--lime); fill: var(--dark); transition: transform .15s ease-out; }
+  .play:active svg { transform: scale(.92); }
 
   /* Selection frame on every media: a 1px line, and a 10px handle centered on each corner. */
   .slot::before, .slot::after { content: ""; position: absolute; z-index: 1; pointer-events: none; }
@@ -271,28 +278,75 @@
     .contacts { grid-template-columns: 1fr 1fr; }
     .cover .wrap { --facts: 7.5rem; }
   }
+  /* Phones have their own composition. The big type and the media follow the screen width;
+     body text and touch targets keep their size, so they stay readable on a small phone. */
   @media (max-width: 40rem) {
     .nav .opt { display: none; }
     html { scroll-padding-top: 1rem; }
-    .who, .contacts, .history .items, .columns { grid-template-columns: 1fr; }
+
+    /* cover: PORTO over FOLIO, still as tall as the footer */
+    .cover .wrap { --title: var(--w) * .4293 + 1.5rem; --facts: 9rem; }
+    .cover h1 { flex-wrap: wrap; gap: 1.5rem 0; }
+    .cover .word { width: 100%; }
+    .cover .word + .word { width: 99.62%; }
+
+    /* profile: photo beside the name and software, then everything else full width */
+    .who { grid-template-columns: minmax(0, 1fr) max-content; grid-template-rows: auto 1fr; gap: 0 1rem; }
+    .who > div, .intro, .intro > div:first-child { display: contents; }
+    .who .slot { grid-area: 1 / 1 / 3 / 2; aspect-ratio: auto; height: 100%; min-height: 13rem; }
+    .who h2 { grid-area: 1 / 2; }
+    .software { grid-area: 2 / 2; align-self: end; }
+    .software h3 { font-size: 1rem; }
+    .apps { grid-template-columns: repeat(3, 2.5rem); }
+    .bio, .history { grid-column: 1 / -1; }
+    .bio { max-width: none; }
+    .history { gap: 2rem; }
+    .history .items { grid-template-columns: 1fr; }
     .items.two li:nth-last-child(2)::after { display: block; }
-    .who .slot { max-width: 18rem; width: 100%; }
-    .contacts { gap: 1rem; }
-    footer .word { width: 60.2%; }
-    .cover .wrap { --title: var(--w) * .4293 + 1.5rem; --facts: 11rem; }
-    footer .word + .word { width: 100%; }
-    .grid { --n: 2 !important; }
-    .print { grid-template-columns: 1fr 1fr; }
-    .three > p, .two > p { max-width: none; }
+
+    /* contacts: one row each, label left and value right */
+    .contacts { grid-template-columns: 1fr; gap: 0; }
+    .contacts > div { display: flex; justify-content: space-between; align-items: center; gap: 1rem; min-height: 3rem; }
+    .contacts dd { text-align: right; }
+
+    .spread h3, .columns h3 { font-size: 1.25rem; line-height: 1.5rem; }
+    .columns { grid-template-columns: 1fr; gap: 1.5rem; margin-top: var(--block); }
+    .columns p { margin-top: .5rem; }
+
+    .open > .slot { height: 60vh; height: round(down, 60svh, .5rem); }
+    .growth .num { justify-content: space-between; font-size: 4rem; font-size: round(down, 22vw, .25rem); gap: 0; }
+    .growth { justify-content: stretch; }
+
+    /* a row to swipe: the next item peeks in at the edge */
+    .strip {
+      grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: var(--item, 64%);
+      margin-inline: calc(-1 * var(--pad)); padding: .5rem var(--pad); margin-block: -.5rem;
+      overflow: auto hidden; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scroll-padding-inline: var(--pad); scrollbar-width: none;
+    }
+    .strip::-webkit-scrollbar { display: none; }
+    .strip > * { scroll-snap-align: start; }
+    .set.strip { --item: 80%; }
+
+    .print { grid-template-columns: 1fr 1fr; margin-top: var(--gap); }
     .print .slot:first-child { grid-column: 1 / -1; aspect-ratio: 4 / 3; }
-    .picks, .reels { grid-template-columns: 1fr; }
-    .picks li, .picks .three, .picks .two { grid-column: 1 / -1; }
-    .set { grid-template-columns: 1fr 1fr; }
-    .three .slot:first-child { grid-column: 1 / -1; }
+
+    .picks { grid-template-columns: 1fr; }
+    .picks li, .picks .three, .picks .two { grid-column: 1 / -1; min-width: 0; }
+    .three > p, .two > p { max-width: none; }
+
+    /* photos: landscapes keep their own shape, the tall portrait stands beside two smaller ones */
+    .photos { grid-template-columns: 1fr 1fr; grid-auto-rows: auto; }
+    .photos .slot { grid-column: 1 / -1; aspect-ratio: 16 / 9; }
+    .photos .p1 { grid-row: auto; aspect-ratio: 1; }
+    .photos .p3 { grid-column: 1; grid-row: span 2; aspect-ratio: 9 / 16; }
+    .photos .p4, .photos .p5 { grid-column: 2; aspect-ratio: auto; }
+
+    .reels { grid-template-columns: 1fr; }
     .reels .wide { grid-column: auto; }
-    .reels .tall .slot { flex: none; aspect-ratio: 9 / 16; width: 100%; max-height: 36rem; }
-    .p1, .p2, .p5, .p6 { grid-column: span 12; }
-    .p3, .p4 { grid-column: span 6; }
+    .reels .tall .slot { flex: none; aspect-ratio: 4 / 5; }
+
+    footer .word { width: 60.2%; }
+    footer .word + .word { width: 100%; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -341,16 +395,19 @@
 <div class="cover" id="top">
   <div class="wrap">
     <h1 data-goo>
-      <svg class="word" viewBox="8 0 942 164" role="img" aria-label="Portfolio">
+      <svg class="word" viewBox="8 0 524 164" role="img" aria-label="Portofolio">
         <use href="#l-p" x="0"/>
         <use href="#l-o" x="98"/>
         <use href="#l-r" x="206"/>
         <use href="#l-t" x="306"/>
-        <use href="#l-f" x="418"/>
-        <use href="#l-o" x="516"/>
-        <use href="#l-l" x="624"/>
-        <use href="#l-i" x="732"/>
-        <use href="#l-o" x="836"/>
+        <use href="#l-o" x="414"/>
+      </svg>
+      <svg class="word" viewBox="532 0 522 164" aria-hidden="true">
+        <use href="#l-f" x="522"/>
+        <use href="#l-o" x="620"/>
+        <use href="#l-l" x="728"/>
+        <use href="#l-i" x="836"/>
+        <use href="#l-o" x="940"/>
       </svg>
    </h1>
   </div>
@@ -430,7 +487,7 @@
 
       </div></div>
       <div class="wrap">
-          <div class="grid" style="--n:4">
+          <div class="grid strip" style="--n:4">
             <figure class="slot" style="--r:9/16"><video src="media/reel-1.mp4" poster="media/reel-1.jpg" aria-label="Ulansa reel 1" controls preload="none" playsinline></video></figure>
             <figure class="slot" style="--r:9/16"><video src="media/reel-2.mp4" poster="media/reel-2.jpg" aria-label="Ulansa reel 2" controls preload="none" playsinline></video></figure>
             <figure class="slot" style="--r:9/16"><video src="media/reel-3.mp4" poster="media/reel-3.jpg" aria-label="Ulansa reel 3, Christmas at the café" controls preload="none" playsinline></video></figure>
@@ -458,7 +515,7 @@
         </div>
         <ul class="grid picks">
           <li class="three">
-            <div class="set">
+            <div class="set strip">
               <figure class="slot"><img src="media/mw-carousel.jpg" alt="First carousel slide: Are you ready to be part of the biggest entrepreneurship movement at Universitas Brawijaya?" width="1000" height="1250" loading="lazy"></figure>
               <figure class="slot"><img src="media/mw-carousel-2.jpg" alt="Second slide: six activity photos and an invitation to join the staff" width="1000" height="1250" loading="lazy"></figure>
               <figure class="slot"><img src="media/mw-carousel-3.jpg" alt="Third slide: Goals and Vision, with three group photos" width="1000" height="1250" loading="lazy"></figure>
