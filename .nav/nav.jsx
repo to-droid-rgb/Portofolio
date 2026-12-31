@@ -9,6 +9,7 @@ import { Glass } from './glass.jsx';
 import { liquid } from './liquid.js';
 import { book } from './book.js';
 import { play } from './play.js';
+import { welcome } from './welcome.js';
 import { Preview } from './preview.jsx';
 
 const cn = (...inputs) => twMerge(clsx(inputs));
@@ -153,6 +154,7 @@ createRoot(header).render(<Nav />);
 
 reveal();
 goo();
+welcome();
 liquid();
 book();
 play();

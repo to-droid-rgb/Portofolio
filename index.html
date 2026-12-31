@@ -81,6 +81,20 @@
   .cover .word { animation: hold 2s; }
   @keyframes hold { from, to { opacity: 0; } }
 
+  /* ---------- "use desktop" reminder on phones and tablets, from .nav/welcome.js ---------- */
+  .welcome {
+    position: fixed; z-index: 9; inset: auto 1rem 1rem; max-width: 24rem; margin-inline: auto; padding: .25rem .25rem .25rem 1rem;
+    display: flex; align-items: center; justify-content: space-between; gap: .5rem;
+    border-radius: .75rem; background: var(--lime); color: var(--dark); box-shadow: 0 8px 24px rgb(0 0 0 / .4);
+    animation: arrive .5s 1.5s cubic-bezier(.2, .7, .2, 1) backwards; transition: opacity .3s, transform .3s;
+  }
+  @keyframes arrive { from { opacity: 0; transform: translateY(6rem); } }
+  .welcome.leaving { opacity: 0; transform: translateY(2rem); }
+  .welcome p { font-weight: 500; line-height: 1.25rem; }
+  .welcome button { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; }
+  .welcome :focus-visible { outline-color: var(--blue); outline-offset: -4px; }
+  .welcome svg { width: 1.5rem; height: 1.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+
   /* ---------- profile sheet: name > bio > lists > contact ---------- */
   .profile { padding-block: var(--section) var(--media); }
   .who { display: grid; grid-template-columns: 15rem 1fr; gap: 2.5rem var(--col); align-items: start; }
@@ -350,7 +364,7 @@
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
-    .cover .word { animation: none; }
+    .cover .word, .welcome { animation: none; }
   }
 </style>
 <link rel="stylesheet" href="nav.css">
